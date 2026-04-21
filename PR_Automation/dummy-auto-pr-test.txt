@@ -1,0 +1,28 @@
+Auto PR workflow test file.
+
+Change this file and push to a non-main branch to trigger `.github/workflows/auto-pr.yml`.
+
+PR description test content:
+
+Problem:
+- The PR automation workflow needs a simple change to generate a non-empty diff.
+
+RootCause:
+- No file changes were present to exercise the end-to-end PR creation/update steps.
+
+Solution:
+- Add a dedicated dummy test file with descriptive content so the AI can generate a meaningful PR body.
+
+Testing:
+- Pushed a new branch and verified the workflow run completes.
+
+E2E FMC notification method (dummy):
+- Goal: validate end-to-end notifications from the application to FMC and back to the user-visible surface.
+- Trigger: create/update an entity that should emit an FMC event (example: policy/setting change).
+- Transport (example): publish a message to a notification channel (webhook/queue) consumed by an FMC integration worker.
+- FMC handling: worker transforms payload to FMC schema, calls FMC API, and records the FMC transaction ID.
+- Acknowledgement: on FMC success/failure, emit a status update event and persist it for audit/debug.
+- Verification:
+  - Confirm outbound payload fields and correlation ID.
+  - Confirm FMC received the request and returns expected status.
+  - Confirm UI/API shows the final notification state (success/failure + reason).

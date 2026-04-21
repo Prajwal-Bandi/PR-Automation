@@ -1,0 +1,14 @@
+.env
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+
+# Generated PR artifacts
+PR_DESCRIPTION.md
+PR_DESCRIPTION_PREVIEW.md
+diff.txt
+diff_stat.txt
+diff_limited.txt
+request.json
+prompt.txt
